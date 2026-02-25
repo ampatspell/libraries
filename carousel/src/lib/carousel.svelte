@@ -6,6 +6,7 @@
   export type CarouselImage = {
     readonly identifier: string;
     readonly url: string;
+    readonly description: string;
   };
 </script>
 
@@ -29,6 +30,7 @@
   } = $props();
 
   let height = $derived(options.height);
+  let hasDescription = $derived(images.some((i) => i.description?.length > 0));
 
   let element = $state<HTMLElement>();
 
@@ -124,6 +126,10 @@
       {#each images as image (image.identifier)}
         <div class="swiper-slide">
           <div class="image" style:--url="url({image.url})"></div>
+
+          {#if hasDescription}
+            <div class="description">{image.description}</div>
+          {/if}
         </div>
       {/each}
     </div>
@@ -146,6 +152,26 @@
             background-position: center center;
             background-repeat: no-repeat;
             background-size: contain;
+          }
+          
+          > .description {
+            font-size: 14px;
+            padding: 20px 30px 2px 30px;
+            text-align: center;
+            width: 100%;
+
+            @media (min-width: 901px) {
+              box-sizing: border-box;
+              min-height: 36px;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+
+            @media (max-width: 900px) {
+              bottom: 0;
+              position: absolute;
+            }
           }
         }
       }
