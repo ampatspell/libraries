@@ -160,7 +160,7 @@
             text-align: center;
             width: 100%;
 
-            @media (min-width: 900px) {
+            @media (min-width: 901px) {
               box-sizing: border-box;
               min-height: 36px;
               overflow: hidden;
